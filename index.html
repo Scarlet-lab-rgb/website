@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To 帅帅</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+QingKe+HuangYou&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'ZCOOL XiaoWei', 'Microsoft YaHei', sans-serif;
+            background-color: #0a0a1a;
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* 星空背景 */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        /* 流星 */
+        .meteor {
+            position: absolute;
+            width: 2px;
+            height: 80px;
+            background: linear-gradient(to bottom, transparent, white);
+            transform: rotate(-45deg);
+            opacity: 0;
+        }
+        
+        /* 主容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* 顶部导航 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 28px;
+            color: #ff4081;
+            text-shadow: 0 0 10px rgba(255, 64, 129, 0.5);
+        }
+        
+        .music-control {
+            background: rgba(255, 64, 129, 0.2);
+            border: 1px solid rgba(255, 64, 129, 0.5);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .music-control:hover {
+            background: rgba(255, 64, 129, 0.4);
+            transform: scale(1.1);
+        }
+        
+        /* 主内容区 */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        
+        .title {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(to right, #ff4081, #7c4dff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            font-family: 'ZCOOL QingKe HuangYou', cursive;
+        }
+        
+        .title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #ff4081, transparent);
+        }
+        
+        /* 心跳爱心 */
+        .heart-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            margin: 50px 0;
+        }
+        
+        .pulse-heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ff4081;
+            font-size: 180px;
+            animation: heartbeat 1.2s infinite;
+            text-shadow: 0 0 20px rgba(255, 64, 129, 0.8);
+        }
+        
+        .heart-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 64, 129, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+        }
+        
+        /* 引导文本 */
+        .intro-text {
+            font-size: 22px;
+            text-align: center;
+            margin: 30px 0;
+            line-height: 1.6;
+            max-width: 800px;
+            color: #e0e0ff;
+        }
+        
+        /* 解锁按钮 */
+        .unlock-btn {
+            background: linear-gradient(45deg, #ff4081, #7c4dff);
+            border: none;
+            padding: 18px 45px;
+            font-size: 20px;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 30px 0;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4);
+            font-family: 'ZCOOL XiaoWei', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .unlock-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 64, 129, 0.6);
+        }
+        
+        .unlock-btn:active {
+            transform: translateY(0);
+        }
+        
+        .unlock-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .unlock-btn:hover::after {
+            left: 100%;
+        }
+        
+        /* 隐藏的内容 */
+        .hidden-content {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+            margin: 40px auto;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+        
+        .message-box {
+            background: rgba(20, 20, 40, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 64, 129, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .message-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #ff4081, #7c4dff);
+        }
+        
+        .message-title {
+            font-size: 36px;
+            color: #ff4081;
+            margin-bottom: 25px;
+            text-align: center;
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+        
+        .message-text {
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+            color: #d0d0f0;
+        }
+        
+        .message-text.highlight {
+            color: #ffcc00;
+            font-size: 24px;
+            text-align: center;
+            margin: 30px 0;
+            font-weight: bold;
+        }
+        
+        /* 照片墙 */
+        .photo-wall {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .photo-frame {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            height: 250px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+        
+        .photo-frame:hover {
+            transform: translateY(-10px);
+        }
+        
+        .photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .photo-frame:hover .photo {
+            transform: scale(1.05);
+        }
+        
+        .photo-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        /* 时间线 */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 60px auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            background: linear-gradient(to bottom, #ff4081, #7c4dff);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1.5px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background: rgba(30, 30, 60, 0.8);
+            border-radius: 10px;
+            border-left: 5px solid #ff4081;
+        }
+        
+        .timeline-date {
+            font-weight: bold;
+            color: #ffcc00;
+            margin-bottom: 10px;
+        }
+        
+        /* 最终选择 */
+        .choice-section {
+            text-align: center;
+            margin: 60px 0;
+        }
+        
+        .choice-title {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #ffcc00;
+        }
+        
+        .choices {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .choice-btn {
+            padding: 20px 40px;
+            font-size: 22px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'ZCOOL XiaoWei', sans-serif;
+            min-width: 200px;
+        }
+        
+        .yes-btn {
+            background: linear-gradient(45deg, #00c853, #64dd17);
+            color: white;
+        }
+        
+        .no-btn {
+            background: linear-gradient(45deg, #ff1744, #f50057);
+            color: white;
+            position: relative;
+        }
+        
+        .choice-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 60px;
+            color: #aaa;
+            font-size: 16px;
+        }
+        
+        .footer-heart {
+            color: #ff4081;
+            margin: 0 5px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 36px;
+            }
+            
+            .intro-text {
+                font-size: 18px;
+                padding: 0 15px;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .photo-wall {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 星空背景 -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="logo">给特别的你</div>
+            <div class="music-control" id="musicControl">
+                <i class="fas fa-music"></i>
+            </div>
+        </header>
+        
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <h1 class="title">To 帅帅</h1>
+            
+            <div class="heart-container">
+                <div class="pulse-heart">❤</div>
+                <div class="heart-ring"></div>
+                <div class="heart-ring" style="animation-delay: 0.5s;"></div>
+                <div class="heart-ring" style="animation-delay: 1s;"></div>
+            </div>
+            
+            <p class="intro-text"></p>
+            <p class="intro-text"></p>
+            <p class="intro-text">点击下方按钮，揭开我的信件</p>
+            
+            <button class="unlock-btn" id="unlockBtn">
+                <i class="fas fa-key"></i> 解锁信件
+            </button>
+        </main>
+        
+        <!-- 隐藏的内容（初始不显示） -->
+        <div class="hidden-content" id="hiddenContent">
+            <!-- 表白信 -->
+            <div class="message-box">
+                <h2 class="message-title">To 帅帅</h2>
+                
+                <p class="message-text">从第一次见到你，就感觉你的眼睛好迷人，你刚坐下来的时候露出来的小表情好可爱。</p>
+                
+                <p class="message-text">那天，你问我听什么歌的时候，我的脑袋里早就悄悄放过了这首always online。</p>
+                
+                <p class="message-text">告别那天，你说有好多话想和我说，是真的吗？不管是不是，我可以感受到你想留住我就够了。
+  但我是真的有很多很多话想和你说哦，这个网页其实在知道你要离开那天就赶着开始做了，但第一次学，觉得做的实在太土太丑了，不好意思给你看。</p>
+
+                <p class="message-text">但若非人为，仅听天命，我们这辈子应该不会再见到了。所以我还是打算一吐为快。</p>
+
+                <p class="message-text"> 和你相处的时间，就像是做了一场梦一样，第一次这么出格。你是不是觉得我很会的样子，哈哈，我就说我天赋异禀叭。虽然有时候还是感觉迷迷糊糊在按照你的节奏来的，但是我喜欢你，我也喜欢你的节奏。
+</p>  
+
+                <p class="message-text">  你知不知道，你的眼睛像月亮映在很深的井里的水面，很吸引人。我有点注意力缺陷，但看你的眼睛就不会走神，不是土味情话，是真心的，你很不一样，很特殊，很漂亮。我觉得说帅有点不够艺术，表达不出来你的好看，所以说漂亮更贴切一些。哦，你声音也好好听，很成熟，很有魅力。
+</p>
+
+                <p class="message-text">  分别那晚，你睡着的好快，那几天应该很累了吧，其实我很想和你说说话，但你第二天要赶飞机，我就在你睡着偷偷亲你好多好多下，好舍不得你，不好意思和你说，也怕你会困扰我是要缠上你的。
+</p>
+                
+                <p class="message-text"> 那天，电梯关上把我们两个隔绝的时候，感觉鼻子酸酸的，我以为自己是个很知足的人，不会去探求不确定的事情，但你那晚和我说你好内耗哇，让我知道了你的纠结，我的理性防线好像悄悄被你融化了，我真的好喜欢你，好不舍得，好想你。</p>
+
+                <p class="message-text">  我不了解你每天的时间节点，不知道怎么督促你学习，但监督是一个反人性的事情，担心督促着你，慢慢你就讨厌上我了。</p>
+
+                <p class="message-text">会想联系你，但是找不到联系你的理由。考虑现实因素，确实好难好难，我还有两年半要读，你也有自己的世界。很可惜没有留一张合照。帅帅要好好学习，如果未来有偶然听到关于你的信息的话，我希望知道你幸福又洒脱！</p>
+
+                <p class="message-text highlight">我确实很幸运遇到你。</p>
+                
+                <p class="message-text" style="text-align: center; font-size: 28px; color: #ff4081; margin: 30px 0;">
+                    不知道你有没有听过那句：
+                </p>                
+
+                <p class="message-text" style="text-align: center; font-size: 28px; color: #ff4081; margin: 30px 0;">
+                    像我这样死板的山，竟也会为你哗然。
+                </p>            
+  
+                <p class="message-text">在这里：祝你永远鲜花在侧。</p>
+
+                <p class="message-text highlight">さようなら</p>
+                
+                <p class="message-text" style="text-align: right; font-style: italic; margin-top: 40px;">
+                    2025.12.10<br>
+                    <span style="color: #ffcc00;">李淑雅</span>
+                </p>
+            </div>
+            
+
+                  <!-- 最终选择 -->
+            <div class="choice-section">
+                <h2 class="choice-title">快说，未来会幸福吗？</h2>
+                <div class="choices">
+                    <button class="choice-btn yes-btn" id="yesBtn">
+                        <i class="fas fa-heart"></i> 会！
+                    </button>
+                    <button class="choice-btn no-btn" id="noBtn">
+                        <i class="fas fa-times"></i>不
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>我好喜欢你。 <span class="footer-heart">❤</span></p>
+            <p>制作于 <span id="2025年12月10日"></span></p>
+        </footer>
+    </div>
+    
+<!-- 音乐：林俊杰 - Always Online -->
+<audio id="bgMusic" loop preload="auto" volume="0.6">
+    <source src="always-online.mp3" type="audio/mpeg">
+    <!-- 如果放在music文件夹中 -->
+    <source src="music/always-online.mp3" type="audio/mpeg">
+    
+    <!-- 备用提示 -->
+    <p style="color:white;text-align:center;">如果听不到音乐，我的心跳声为你而响 ❤</p>
+</audio>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 设置当前日期
+            const now = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('zh-CN', options);
+            
+            // 创建星空
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+            
+            // 创建流星
+            function createMeteor() {
+                const meteor = document.createElement('div');
+                meteor.classList.add('meteor');
+                meteor.style.left = Math.random() * 100 + '%';
+                meteor.style.top = Math.random() * 30 + '%';
+                meteor.style.animation = `shooting ${Math.random() * 2 + 1}s linear`;
+                document.body.appendChild(meteor);
+                
+                setTimeout(() => {
+                    meteor.remove();
+                }, 3000);
+            }
+            
+            // 流星动画
+            setInterval(createMeteor, 3000);
+            
+            // 背景音乐控制
+            const bgMusic = document.getElementById('bgMusic');
+            const musicControl = document.getElementById('musicControl');
+            let isPlaying = false;
+            
+            // 尝试自动播放音乐（用户交互后）
+            function playMusic() {
+                if (!isPlaying) {
+                    bgMusic.volume = 0.5;
+                    bgMusic.play().then(() => {
+                        isPlaying = true;
+                        musicControl.innerHTML = '<i class="fas fa-volume-up"></i>';
+                    }).catch(error => {
+                        console.log("自动播放被阻止，需要用户交互");
+                    });
+                }
+            }
+            
+            musicControl.addEventListener('click', function() {
+                if (isPlaying) {
+                    bgMusic.pause();
+                    musicControl.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                } else {
+                    bgMusic.play();
+                    musicControl.innerHTML = '<i class="fas fa-volume-up"></i>';
+                }
+                isPlaying = !isPlaying;
+            });
+            
+            // 解锁按钮点击事件
+            const unlockBtn = document.getElementById('unlockBtn');
+            const hiddenContent = document.getElementById('hiddenContent');
+            
+            unlockBtn.addEventListener('click', function() {
+                // 播放音乐（如果还没播放）
+                playMusic();
+                
+                // 添加解锁动画
+                unlockBtn.innerHTML = '<i class="fas fa-lock-open"></i> 正在解锁...';
+                unlockBtn.disabled = true;
+                
+                // 创建粒子效果
+                for (let i = 0; i < 30; i++) {
+                    createParticle(unlockBtn.getBoundingClientRect().left + unlockBtn.offsetWidth/2, 
+                                  unlockBtn.getBoundingClientRect().top + unlockBtn.offsetHeight/2);
+                }
+                
+                // 显示隐藏内容
+                setTimeout(() => {
+                    hiddenContent.style.display = 'block';
+                    setTimeout(() => {
+                        hiddenContent.style.opacity = '1';
+                        // 滚动到隐藏内容
+                        hiddenContent.scrollIntoView({ behavior: 'smooth' });
+                    }, 100);
+                    
+                    // 改变解锁按钮
+                    unlockBtn.innerHTML = '<i class="fas fa-heart"></i> 我的心意已解锁';
+                    unlockBtn.style.background = 'linear-gradient(45deg, #00c853, #64dd17)';
+                }, 1500);
+            });
+            
+            // 创建粒子效果函数
+            function createParticle(x, y) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.width = '10px';
+                particle.style.height = '10px';
+                particle.style.backgroundColor = '#ff4081';
+                particle.style.borderRadius = '50%';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '1000';
+                
+                document.body.appendChild(particle);
+                
+                // 随机方向
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 3 + 2;
+                const vx = Math.cos(angle) * speed;
+                const vy = Math.sin(angle) * speed;
+                
+                let opacity = 1;
+                const animation = setInterval(() => {
+                    x += vx;
+                    y += vy;
+                    opacity -= 0.03;
+                    
+                    particle.style.left = x + 'px';
+                    particle.style.top = y + 'px';
+                    particle.style.opacity = opacity;
+                    
+                    if (opacity <= 0) {
+                        clearInterval(animation);
+                        particle.remove();
+                    }
+                }, 16);
+            }
+            
+            // 选择按钮事件
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            
+            yesBtn.addEventListener('click', function() {
+                // 创建庆祝效果
+                for (let i = 0; i < 100; i++) {
+                    setTimeout(() => {
+                        createParticle(yesBtn.getBoundingClientRect().left + yesBtn.offsetWidth/2, 
+                                      yesBtn.getBoundingClientRect().top + yesBtn.offsetHeight/2);
+                    }, i * 30);
+                }
+                
+                // 显示成功消息
+                yesBtn.innerHTML = '<i class="fas fa-heart"></i> 这才对嘛！';
+                yesBtn.style.background = 'linear-gradient(45deg, #ff4081, #7c4dff)';
+                yesBtn.style.transform = 'scale(1.1)';
+                
+                noBtn.style.display = 'none';
+                
+                // 显示庆祝消息
+                const celebration = document.createElement('div');
+                celebration.innerHTML = `
+                    <div style="text-align: center; margin-top: 30px; padding: 30px; background: rgba(0, 200, 83, 0.2); border-radius: 20px;">
+                        <h2 style="color: #00c853; font-size: 36px; margin-bottom: 20px;">🎉 太棒了！ 🎉</h2>
+                        <p style="font-size: 22px; color: #fff;">每天都要开开心心哦!</p>
+                        <p style="font-size: 18px; color: #d0d0f0; margin-top: 20px;"></p>
+                    </div>
+                `;
+                document.querySelector('.choice-section').appendChild(celebration);
+            });
+            
+            noBtn.addEventListener('click', function() {
+                // 移动"不"按钮
+                const rect = noBtn.getBoundingClientRect();
+                const maxX = window.innerWidth - rect.width - 20;
+                const maxY = window.innerHeight - rect.height - 20;
+                
+                const newX = Math.random() * maxX;
+                const newY = Math.random() * maxY;
+                
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = newX + 'px';
+                noBtn.style.top = newY + 'px';
+                noBtn.style.zIndex = '1000';
+                
+                // 改变文本
+                const texts = ['再想想嘛', '乐观向上！', '不要这样嘛', '你最棒了', '好不好'];
+                const randomText = texts[Math.floor(Math.random() * texts.length)];
+                noBtn.innerHTML = `<i class="fas fa-sad-tear"></i> ${randomText}`;
+                
+                // 缩小按钮
+                const currentSize = parseFloat(window.getComputedStyle(noBtn).fontSize);
+                noBtn.style.fontSize = (currentSize * 0.9) + 'px';
+            });
+            
+            // 添加键盘快捷键
+            document.addEventListener('keydown', function(event) {
+                // 按空格键播放/暂停音乐
+                if (event.code === 'Space') {
+                    event.preventDefault();
+                    musicControl.click();
+                }
+                
+                // 按回车键解锁
+                if (event.code === 'Enter' && !hiddenContent.style.display) {
+                    unlockBtn.click();
+                }
+            });
+        });
+        
+        // 添加流星动画关键帧
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = `
+            @keyframes shooting {
+                0% { transform: rotate(-45deg) translateX(0); opacity: 1; }
+                100% { transform: rotate(-45deg) translateX(-500px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+    </script>
+</body>
+</html>
